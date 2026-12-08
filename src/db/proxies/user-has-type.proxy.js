@@ -1,7 +1,6 @@
 import Sequelize from 'sequelize'
 import catchErrors from '../helpers/catch-errors'
 import createError from '../helpers/errors'
-import 'babel-polyfill'
 
 export default (UserProxy, UserTypeProxy, UserHasType, Event) => {
     const raiseEvent = (name, ...args) => {
@@ -59,7 +58,7 @@ export default (UserProxy, UserTypeProxy, UserHasType, Event) => {
          * @param {Number} id the identifier
          */
         async getById(id) {
-            const userHasType = await UserHasType.findById(id, {})
+            const userHasType = await UserHasType.findByPk(id, {})
             return userHasType ? userHasType.dataValues : null
         },
         /**
@@ -67,7 +66,7 @@ export default (UserProxy, UserTypeProxy, UserHasType, Event) => {
          * @param {Number} id the identifier
          */
         async exists(id) {
-            const userHasType = await UserHasType.findById(id, {})
+            const userHasType = await UserHasType.findByPk(id, {})
             return userHasType && userHasType.dataValues ? true : false
         },
         /**

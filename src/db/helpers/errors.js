@@ -1,15 +1,21 @@
-export function NullParamError(message) {
-    this.name = this.constructor.name
-    this.mesage = message || ''
+export class NullParamError extends Error {
+    constructor(message = '') {
+        super(message)
+        this.name = 'NullParamError'
+    }
 }
 
-export function GenericError(name, message) {
-    this.name = name || this.constructor.name
-    this.mesage = message || ''
+export class GenericError extends Error {
+    constructor(name, message = '') {
+        super(message)
+        this.name = name || 'GenericError'
+    }
 }
 
 export default (name) => {
-    return (message) => {
-        return new GenericError(name, message)
+    return class extends GenericError {
+        constructor(message = '') {
+            super(name, message)
+        }
     }
 }

@@ -3,24 +3,38 @@
   "version": "1.0.0",
   "description": "A project for a college portal",
   "main": "index.js",
+  "engines": {
+    "node": ">=24.11.0"
+  },
   "scripts": {
-    "test": "./node_modules/.bin/mocha -R spec --watch --recursive **/tests --compilers js:babel-register",
-    "start": "echo 'Not Implemented'",
-    "migrate": "./node_modules/.bin/babel-node ./db/migrations --presets es2015,stage-3"
+    "test": "mocha --require @babel/register --recursive \"**/tests/**/*.js\"",
+    "start": "node -r @babel/register ./server.js",
+    "migrate": "node -r @babel/register ./db/migrations/index.js"
   },
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "bcrypt": "^1.0.3",
-    "dotenv": "^4.0.0",
-    "mysql2": "^1.5.1",
-    "sequelize": "^4.23.0"
+    "bcrypt": "^6.0.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.1",
+    "sequelize": "^6.37.8",
+    "sqlite3": "^6.0.1",
+    "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
-    "babel-preset-es2015": "^6.24.1",
-    "babel-cli": "^6.26.0",
-    "babel-preset-stage-3": "^6.24.1",
-    "mocha": "4.0.1",
-    "chai": "4.1.2"
+    "@babel/core": "^8.1.5",
+    "@babel/preset-env": "^8.1.5",
+    "@babel/register": "^8.1.5",
+    "chai": "^4.5.0",
+    "mocha": "12.0.3"
+  },
+  "overrides": {
+    "glob": "14.0.6",
+    "minimatch": "11.0.11",
+    "tar": "8.1.5",
+    "sequelize": {
+      "uuid": "11.1.1"
+    }
   }
 }

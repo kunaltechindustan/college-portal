@@ -60,3 +60,4 @@ typings/
 .tmp
 .DS_STORE
 launch.json
+src/college-portal.sqlite*

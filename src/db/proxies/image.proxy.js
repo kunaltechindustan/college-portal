@@ -1,7 +1,6 @@
 import Sequelize from 'sequelize'
 import catchErrors from '../helpers/catch-errors'
 import createError from '../helpers/errors'
-import 'babel-polyfill'
 
 export default (UserProxy, ImageTypeProxy, Image, Event) => {
     const raiseEvent = (name, ...args) => {
@@ -59,7 +58,7 @@ export default (UserProxy, ImageTypeProxy, Image, Event) => {
          * @param {Number} id the identifier
          */
         async getById(id) {
-            const image = await Image.findById(id, {})
+            const image = await Image.findByPk(id, {})
             return image ? image.dataValues : null
         },
         /**
@@ -67,7 +66,7 @@ export default (UserProxy, ImageTypeProxy, Image, Event) => {
          * @param {Number} id the identifier
          */
         async exists(id) {
-            const image = await Image.findById(id, {})
+            const image = await Image.findByPk(id, {})
             return image && image.dataValues ? true : false
         },
         /**

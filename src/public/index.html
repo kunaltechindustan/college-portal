@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>College Portal | Local Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/dashboard.js" defer></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="College Portal home">
+                <span class="brand-mark" aria-hidden="true">CP</span>
+                <span class="brand-name">College Portal</span>
+            </a>
+            <div class="topbar-actions">
+                <a class="docs-link" href="/docs/">API Docs</a>
+                <span class="environment-pill"><span class="environment-dot"></span>Local environment</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="welcome">
+                <p class="eyebrow">DEVELOPMENT DASHBOARD</p>
+                <h1>Your portal services,<br><span>at a glance.</span></h1>
+                <p class="welcome-copy">A local view of the College Portal API and its database connection.</p>
+            </section>
+
+            <section class="status-grid" aria-label="Service status">
+                <article class="status-card">
+                    <div class="card-heading">
+                        <span class="icon-box icon-purple" aria-hidden="true">API</span>
+                        <span class="card-label">Application</span>
+                    </div>
+                    <p class="status-value"><span class="status-indicator is-online"></span>Running</p>
+                    <p class="card-footnote">Express server is serving this dashboard.</p>
+                </article>
+
+                <article class="status-card" aria-live="polite">
+                    <div class="card-heading">
+                        <span class="icon-box icon-green" aria-hidden="true">DB</span>
+                        <span class="card-label">Database</span>
+                    </div>
+                    <p class="status-value">
+                        <span id="database-indicator" class="status-indicator is-checking"></span>
+                        <span id="database-status">Checking connection</span>
+                    </p>
+                    <p id="database-detail" class="card-footnote">Connecting to the configured database.</p>
+                </article>
+
+                <article class="status-card">
+                    <div class="card-heading">
+                        <span class="icon-box icon-blue" aria-hidden="true">URL</span>
+                        <span class="card-label">Local address</span>
+                    </div>
+                    <p id="local-address" class="status-value address-value">Loading address</p>
+                    <p class="card-footnote">Available on this computer only.</p>
+                </article>
+            </section>
+
+            <section class="details-grid">
+                <article class="panel">
+                    <div class="panel-title-row">
+                        <div>
+                            <p class="eyebrow">CONNECTION</p>
+                            <h2>Database health</h2>
+                        </div>
+                        <button id="refresh-health" class="refresh-button" type="button">Refresh</button>
+                    </div>
+                    <p class="panel-copy">The health check confirms the server can reach the configured database.</p>
+                    <div class="connection-row">
+                        <span class="connection-label">Health endpoint</span>
+                        <a class="endpoint-link" href="/health" target="_blank" rel="noreferrer">GET /health <span aria-hidden="true">-&gt;</span></a>
+                    </div>
+                    <div class="connection-row">
+                        <span class="connection-label">Last checked</span>
+                        <span id="last-checked" class="last-checked">Not checked yet</span>
+                    </div>
+                </article>
+
+                <article class="panel next-panel">
+                    <p class="eyebrow">WHAT'S AVAILABLE</p>
+                    <h2>Backend foundation</h2>
+                    <p class="panel-copy">The API and data models are ready for development. Student-facing pages and routes have not been added yet.</p>
+                    <div class="feature-list">
+                        <div><span class="feature-check" aria-hidden="true">OK</span>Local database connection</div>
+                        <div><span class="feature-check" aria-hidden="true">OK</span>Database models and schema</div>
+                        <div><span class="feature-pending" aria-hidden="true">+</span>Student portal features next</div>
+                    </div>
+                </article>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>College Portal</span>
+            <span>Local development dashboard</span>
+        </footer>
+    </div>
+</body>
+</html>

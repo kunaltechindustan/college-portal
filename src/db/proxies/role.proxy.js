@@ -1,7 +1,6 @@
 import Sequelize from 'sequelize'
 import catchErrors from '../helpers/catch-errors'
 import createError from '../helpers/errors'
-import 'babel-polyfill'
 
 export default (UserTypeProxy, Role, Event) => {
     const raiseEvent = (name, ...args) => {
@@ -47,7 +46,7 @@ export default (UserTypeProxy, Role, Event) => {
          * @param {Number} id the identifier
          */
         async getById(id) {
-            const role = await Role.findById(id, {})
+            const role = await Role.findByPk(id, {})
             return role ? role.dataValues : null
         },
         /**
@@ -55,7 +54,7 @@ export default (UserTypeProxy, Role, Event) => {
          * @param {Number} id the identifier
          */
         async exists(id) {
-            const role = await Role.findById(id, {})
+            const role = await Role.findByPk(id, {})
             return role && role.dataValues ? true : false
         },
         /**

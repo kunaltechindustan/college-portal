@@ -1,7 +1,6 @@
 import Sequelize from 'sequelize'
 import catchErrors from '../helpers/catch-errors'
 import createError from '../helpers/errors'
-import 'babel-polyfill'
 
 /**
  * @name 
@@ -56,7 +55,7 @@ export default (UserProxy, PhoneModel, Event) => {
          * @param {Number} id the identifier
          */
         async getById(id) {
-            const phone = await PhoneModel.findById(id, {})
+            const phone = await PhoneModel.findByPk(id, {})
             return phone ? phone.dataValues : null
         },
         /**
@@ -64,7 +63,7 @@ export default (UserProxy, PhoneModel, Event) => {
          * @param {Number} id the identifier
          */
         async exists(id) {
-            const phone = await PhoneModel.findById(id, {})
+            const phone = await PhoneModel.findByPk(id, {})
             return phone && phone.dataValues ? true : false
         },
         /**
